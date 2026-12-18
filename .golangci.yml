@@ -1,0 +1,75 @@
+version: '2'
+
+run:
+  timeout: 5m
+
+linters:
+  # The standard set (errcheck, govet, ineffassign, staticcheck, unused)
+  # and checks that matter for a client of an API that books.
+  enable:
+    - bodyclose
+    - errorlint
+    # Functions that stay readable: how many paths (gocyclo) and how hard
+    # to follow (gocognit).
+    - gocognit
+    - gocyclo
+    - gosec
+    - nilerr
+    - noctx
+    # golint's successor: names (ID, URL) and the comments of what is
+    # exported.
+    - revive
+    - sloglint
+    - unconvert
+    - usestdlibvars
+    - wsl_v5
+  settings:
+    gocognit:
+      min-complexity: 20
+    gocyclo:
+      min-complexity: 15
+    sloglint:
+      # Every record carries its context, so a request's attributes reach it.
+      context: all
+    wsl_v5:
+      default: none
+      cuddle-max-statements: 1
+      enable:
+        - if
+        - for
+        - range
+        - switch
+        - type-switch
+        - select
+        - after-block
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      # Tests may read files and call servers they made themselves.
+      - path: _test\.go
+        linters:
+          - gosec
+          - noctx
+          # The test helpers close every response body when the test ends.
+          - bodyclose
+          # A test tells one story from start to end.
+          - gocognit
+          - gocyclo
+
+formatters:
+  enable:
+    - gofumpt
+    - gci
+    - golines
+  settings:
+    gci:
+      # Import groups: stdlib, the rest, this module.
+      sections:
+        - standard
+        - default
+        - localmodule
+      custom-order: true
+    golines:
+      max-len: 130
+      shorten-comments: false
