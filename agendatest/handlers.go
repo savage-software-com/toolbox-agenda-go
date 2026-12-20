@@ -11,7 +11,8 @@ import (
 	agenda "github.com/savage-software-com/toolbox-agenda-go"
 )
 
-func (s *Server) services(w http.ResponseWriter, _ *http.Request, l string) {
+func (s *Server) services(w http.ResponseWriter, r *http.Request, _ string) {
+	l := s.namesLanguage(r)
 	list := make([]agenda.Service, 0, len(s.Services))
 
 	for _, one := range s.Services {
@@ -228,7 +229,7 @@ func (s *Server) book(w http.ResponseWriter, r *http.Request, l string) {
 	c := code()
 	s.appointments[c] = a
 
-	writeJSON(w, http.StatusCreated, agenda.Booked{Appointment: s.view(a, l, c), Code: c})
+	writeJSON(w, http.StatusCreated, agenda.Booked{Appointment: s.view(r, a, c), Code: c})
 }
 
 // place puts a at the free time.
@@ -237,9 +238,11 @@ func (s *Server) place(a *agenda.Appointment, free agenda.Time) {
 	a.ChangeableUntil = free.Start.Add(-time.Duration(s.Team.ChangeHours) * time.Hour)
 }
 
-// view is a as its customer sees it, in the language l.
-func (s *Server) view(a *agenda.Appointment, l, code string) agenda.Appointment {
+// view is a as its customer sees it, with the name of its service in the
+// language r asks for.
+func (s *Server) view(r *http.Request, a *agenda.Appointment, code string) agenda.Appointment {
 	out := *a
+	l := s.namesLanguage(r)
 
 	if svc, ok := s.findService(a.Service); ok {
 		out.ServiceName = svc.Name
@@ -287,8 +290,8 @@ func (s *Server) byCode(
 	}
 }
 
-func (s *Server) current(w http.ResponseWriter, _ *http.Request, l string, a *agenda.Appointment, c string) {
-	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(a, l, c)})
+func (s *Server) current(w http.ResponseWriter, r *http.Request, _ string, a *agenda.Appointment, c string) {
+	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(r, a, c)})
 }
 
 // unchangeable answers when a can no longer change; false when it can.
@@ -333,15 +336,15 @@ func (s *Server) move(w http.ResponseWriter, r *http.Request, l string, a *agend
 
 	s.place(a, free)
 
-	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(a, l, c)})
+	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(r, a, c)})
 }
 
-func (s *Server) cancel(w http.ResponseWriter, _ *http.Request, l string, a *agenda.Appointment, c string) {
+func (s *Server) cancel(w http.ResponseWriter, r *http.Request, l string, a *agenda.Appointment, c string) {
 	if s.unchangeable(w, l, a) {
 		return
 	}
 
 	a.Status = agenda.StatusCancelled
 
-	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(a, l, c)})
+	writeJSON(w, http.StatusOK, map[string]any{"appointment": s.view(r, a, c)})
 }

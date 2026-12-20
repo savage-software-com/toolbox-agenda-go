@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -56,8 +57,8 @@ func mustLocation(name string) *time.Location {
 type Service struct {
 	agenda.Service
 
-	// Names are its names per language (nl, en, it); Name for a language
-	// without one.
+	// Names are its names per language, in any of the team's languages
+	// (such as nl, en, it or da); Name for a language without one.
 	Names map[string]string
 }
 
@@ -239,6 +240,28 @@ func (s *Server) language(r *http.Request) string {
 
 	return "nl"
 }
+
+// namesLanguage is the language r asks the names of services in: lang,
+// then the first tag of Accept-Language (da of da-DK), otherwise the
+// team's. Any language of the team, such as da; messages stay in language.
+func (s *Server) namesLanguage(r *http.Request) string {
+	if l := r.URL.Query().Get("lang"); languageCode.MatchString(l) {
+		return l
+	}
+
+	tag, _, _ := strings.Cut(r.Header.Get("Accept-Language"), ",")
+	tag, _, _ = strings.Cut(tag, ";")
+	tag, _, _ = strings.Cut(strings.ToLower(strings.TrimSpace(tag)), "-")
+
+	if languageCode.MatchString(tag) {
+		return tag
+	}
+
+	return s.Team.Language
+}
+
+// languageCode is a language as the contract takes it, such as da.
+var languageCode = regexp.MustCompile(`^[a-z]{2,3}$`)
 
 // problem answers with an error of the API.
 func problem(w http.ResponseWriter, status int, code, message string) {

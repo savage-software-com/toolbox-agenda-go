@@ -3,7 +3,7 @@
   "info": {
     "title": "Toolbox Agenda booking API",
     "version": "1.0.0",
-    "description": "Everything a site, an app or a till system needs to book appointments with a team in Agenda: the services with who does them, the free times, booking, and the customer's own appointment through the code of its link.\n\nFree times follow the team's opening hours, each person's work week, absence and free days, what is busy in their own calendars, and the resources a service needs; a time is free when the whole service fits. Two customers can never book the same time: the second gets 409 `taken`, with the next free times.\n\nEvery request sends a key of the team as `Authorization: Bearer …`. A public key (`agenda_pk_`) works only from the team's own sites, in a browser; a secret key (`agenda_sk_`) works only from a server. The API never gives anyone else's appointments: a customer reaches only their own, by its code.\n\nTimes are in RFC 3339, days as YYYY-MM-DD in the team's time (Europe/Amsterdam). Messages are in the language of `lang` or `Accept-Language` (nl, en, it). Changes that would break a client come in /api/v2.",
+    "description": "Everything a site, an app or a till system needs to book appointments with a team in Agenda: the services with who does them, the free times, booking, and the customer's own appointment through the code of its link.\n\nFree times follow the team's opening hours, each person's work week, absence and free days, what is busy in their own calendars, and the resources a service needs; a time is free when the whole service fits. Two customers can never book the same time: the second gets 409 `taken`, with the next free times.\n\nEvery request sends a key of the team as `Authorization: Bearer …`. A public key (`agenda_pk_`) works only from the team's own sites, in a browser; a secret key (`agenda_sk_`) works only from a server. The API never gives anyone else's appointments: a customer reaches only their own, by its code.\n\nTimes are in RFC 3339, days as YYYY-MM-DD in the team's time (Europe/Amsterdam). Messages are in the language of `lang` or `Accept-Language` (nl, en, it); the names of services in one of the team's languages, such as da, with `Content-Language` saying which. Changes that would break a client come in /api/v2.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -42,14 +42,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],
@@ -129,14 +125,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],
@@ -181,14 +173,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],
@@ -268,14 +256,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],
@@ -327,14 +311,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],
@@ -412,14 +392,10 @@
             "name": "lang",
             "in": "query",
             "required": false,
-            "description": "nl, en or it; otherwise Accept-Language, otherwise the team's language.",
+            "description": "A language: messages in nl, en or it, names of services in one of the team's languages (chosen at Account), such as da; otherwise Accept-Language, otherwise the team's language.",
             "schema": {
               "type": "string",
-              "enum": [
-                "nl",
-                "en",
-                "it"
-              ]
+              "pattern": "^[a-z]{2,3}$"
             }
           }
         ],

@@ -111,6 +111,14 @@ func TestServicesInALanguage(t *testing.T) {
 	if services, _ = english.Services(agenda.WithLanguage(t.Context(), "nl")); services.Services[1].Name != "Kleuren" {
 		t.Fatalf("the context before the default: %+v", services.Services[1])
 	}
+
+	// A team with Danish customers: any language of the team, such as da.
+	srv.Services[0].Names["da"] = "Herreklip"
+
+	if services, _ = c.Services(agenda.WithLanguage(t.Context(), "da-DK")); services.Services[0].Name != "Herreklip" ||
+		services.Services[1].Name != "Kleuren" {
+		t.Fatalf("in Danish: %+v", services.Services)
+	}
 }
 
 // The free times of a service: with anyone or someone, from a day, and

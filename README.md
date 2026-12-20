@@ -34,7 +34,8 @@ else's appointments: a customer reaches only their own, by its code.
 ```go
 client, err := agenda.New(os.Getenv("AGENDA_SECRET_KEY"))
 
-// The team and its services, in the visitor's language (nl, en or it).
+// The team and its services, with names in the visitor's language when the team has it
+// (any language chosen at Account, such as da); Agenda's messages in nl, en or it.
 services, err := client.Services(agenda.WithLanguage(ctx, "it"))
 for _, s := range services.Services {
 	fmt.Println(s.Name, s.Minutes, s.Price) // Price is nil without one
@@ -80,7 +81,9 @@ start (`mine.ChangeableUntil`); after that the API answers
 
 ## Languages
 
-Names and messages come in Dutch, English or Italian: `nl`, `en` or `it`.
+The names of services come in any language of the team, such as `da`
+(chosen at Account), otherwise in the team's main language. Agenda's own
+messages come in Dutch, English or Italian: `nl`, `en` or `it`.
 Ask per request with `agenda.WithLanguage(ctx, "en")`, or for every
 request with the option `agenda.WithDefaultLanguage("en")`; otherwise
 Agenda answers in the team's language. Days are `YYYY-MM-DD` and clock
