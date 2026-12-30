@@ -16,7 +16,7 @@ import (
 )
 
 // DefaultBaseURL is where the booking API of Agenda lives.
-const DefaultBaseURL = "https://agenda.savage-software.com/api/v1/booking"
+const DefaultBaseURL = "https://agenda.qumina.com/api/v1/booking"
 
 // Version is the version of this client, sent in its User-Agent.
 const Version = "0.1.0"
